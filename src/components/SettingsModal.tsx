@@ -214,7 +214,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   soundFX.playTab();
                   setTab(id);
                 }}
-                className={`px-3 py-1.5 rounded text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 border transition-colors ${
+                className={`px-3 py-1.5 min-h-[36px] rounded text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 border transition-colors ${
                   active
                     ? 'vic-btn-gold'
                     : 'bg-[#1B2629] border-[#C5A25C]/25 text-[#D8D0BE] hover:border-[#C5A25C]/60 hover:text-white'

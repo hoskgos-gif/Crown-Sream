@@ -204,7 +204,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
         es: 'Tutorial Rápido',
         zh: '快速教程',
       })}
-      className="fixed bottom-[64px] lg:bottom-[72px] left-1/2 -translate-x-1/2 z-[65] w-[calc(100vw-16px)] max-w-[440px] pointer-events-auto"
+      className="fixed bottom-[calc(max(4px,var(--sa-bottom))+64px)] lg:bottom-[72px] left-1/2 -translate-x-1/2 z-[65] w-[calc(100vw-16px)] max-w-[440px] pointer-events-auto"
     >
       <div className="vic-panel rounded-md border-2 border-[#E5C785]/80 shadow-[0_14px_36px_rgba(0,0,0,0.8)] overflow-hidden">
         <div className="vic-header-ribbon px-3 py-1.5 flex items-center justify-between gap-2">
@@ -225,9 +225,9 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
                 onSkip();
               }}
               aria-label={pickText(language, { en: 'Skip tutorial', ar: 'تخطي الدليل', es: 'Omitir', zh: '跳过' })}
-              className="w-6 h-6 rounded-full border border-[#C5A25C]/60 bg-[#1B2628] hover:bg-[#2E4145] flex items-center justify-center text-[#F2EBDC]"
+              className="w-8 h-8 rounded-full border border-[#C5A25C]/60 bg-[#1B2628] hover:bg-[#2E4145] flex items-center justify-center text-[#F2EBDC]"
             >
-              <X className="w-3 h-3" />
+              <X className="w-4 h-4" />
             </button>
           </div>
         </div>

@@ -2087,6 +2087,11 @@ export const VictoriaAtlasMap: React.FC<VictoriaAtlasMapProps> = ({
     velocityRef.current = { vx: 0, vy: 0, lastT: performance.now() };
     if (lockRef.current) return;
     stopCameraMotion();
+    try {
+      (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    } catch {
+      // ignore pointer capture unsupported errors
+    }
     pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pointersRef.current.size === 2) {
       const pts = Array.from(pointersRef.current.values());
@@ -2176,6 +2181,11 @@ export const VictoriaAtlasMap: React.FC<VictoriaAtlasMapProps> = ({
 
   const handlePointerUp = (e: React.PointerEvent) => {
     const wasDragging = movedRef.current;
+    try {
+      (e.currentTarget as HTMLElement).releasePointerCapture?.(e.pointerId);
+    } catch {
+      // ignore release errors
+    }
     pointersRef.current.delete(e.pointerId);
     if (pointersRef.current.size < 2) pinchStartRef.current = null;
     if (wasDragging && pointersRef.current.size === 0) {
@@ -2274,6 +2284,11 @@ export const VictoriaAtlasMap: React.FC<VictoriaAtlasMapProps> = ({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={(e) => {
+        try {
+          (e.currentTarget as HTMLElement).releasePointerCapture?.(e.pointerId);
+        } catch {
+          // ignore release errors
+        }
         pointersRef.current.delete(e.pointerId);
         if (pointersRef.current.size < 2) pinchStartRef.current = null;
       }}
@@ -2305,7 +2320,7 @@ export const VictoriaAtlasMap: React.FC<VictoriaAtlasMapProps> = ({
       )}
 
       {/* Comfortable Responsive Camera & 3D Toolbar */}
-      <div className={`vic-map-toolbar absolute ${selectionMode ? 'bottom-3 start-3' : 'bottom-[74px] lg:bottom-20 start-2.5 lg:start-4'} z-10 flex flex-col gap-1.5 vic-brass-bar rounded-md p-1.5`}>
+      <div className={`vic-map-toolbar absolute ${selectionMode ? 'bottom-[max(12px,var(--sa-bottom))] start-3' : 'bottom-[calc(max(4px,var(--sa-bottom))+60px)] lg:bottom-20 start-2.5 lg:start-4'} z-10 flex flex-col gap-1.5 vic-brass-bar rounded-md p-1.5`}>
         <button
           type="button"
           onClick={() => {
@@ -2315,7 +2330,7 @@ export const VictoriaAtlasMap: React.FC<VictoriaAtlasMapProps> = ({
           }}
           aria-label="Zoom in"
           title={language === 'ar' ? 'تكبير' : 'Zoom In'}
-          className="w-8 h-8 lg:w-9 lg:h-9 flex items-center justify-center text-[#F0D99B] hover:bg-white/10 rounded transition-colors"
+          className="w-9 h-9 flex items-center justify-center text-[#F0D99B] hover:bg-white/10 rounded transition-colors"
         >
           <ZoomIn className="w-4 h-4" />
         </button>
@@ -2328,7 +2343,7 @@ export const VictoriaAtlasMap: React.FC<VictoriaAtlasMapProps> = ({
           }}
           aria-label="Zoom out"
           title={language === 'ar' ? 'تصغير' : 'Zoom Out'}
-          className="w-8 h-8 lg:w-9 lg:h-9 flex items-center justify-center text-[#F0D99B] hover:bg-white/10 rounded transition-colors"
+          className="w-9 h-9 flex items-center justify-center text-[#F0D99B] hover:bg-white/10 rounded transition-colors"
         >
           <ZoomOut className="w-4 h-4" />
         </button>
@@ -2338,7 +2353,7 @@ export const VictoriaAtlasMap: React.FC<VictoriaAtlasMapProps> = ({
           type="button"
           onClick={handleToggle3DView}
           title={language === 'ar' ? 'الدخول للمدينة ثلاثية الأبعاد' : 'Enter 3D City View'}
-          className="w-8 h-8 lg:w-9 lg:h-9 flex items-center justify-center text-[11px] font-bold font-mono-nums rounded vic-btn-gold"
+          className="w-9 h-9 flex items-center justify-center text-[11px] font-bold font-mono-nums rounded vic-btn-gold"
         >
           3D
         </button>
@@ -2346,7 +2361,7 @@ export const VictoriaAtlasMap: React.FC<VictoriaAtlasMapProps> = ({
           type="button"
           onClick={() => setIsMapLocked((v) => !v)}
           title={isMapLocked ? (language === 'ar' ? 'إلغاء تثبيت الخريطة' : 'Unlock Map') : language === 'ar' ? 'تثبيت الخريطة' : 'Lock Map'}
-          className={`w-8 h-8 lg:w-9 lg:h-9 flex items-center justify-center rounded transition-colors ${
+          className={`w-9 h-9 flex items-center justify-center rounded transition-colors ${
             isMapLocked ? 'bg-[#7A232D] text-[#FFE69D]' : 'text-[#F0D99B] hover:bg-white/10'
           }`}
         >
@@ -2358,7 +2373,7 @@ export const VictoriaAtlasMap: React.FC<VictoriaAtlasMapProps> = ({
           type="button"
           onClick={focusEurope}
           title={language === 'ar' ? 'التركيز على أوروبا والشرق الأوسط' : 'Focus Europe & Levant'}
-          className="w-8 h-8 lg:w-9 lg:h-9 flex items-center justify-center text-[#F0D99B] hover:bg-white/10 rounded transition-colors"
+          className="w-9 h-9 flex items-center justify-center text-[#F0D99B] hover:bg-white/10 rounded transition-colors"
         >
           <Compass className="w-4 h-4" />
         </button>
@@ -2366,7 +2381,7 @@ export const VictoriaAtlasMap: React.FC<VictoriaAtlasMapProps> = ({
           type="button"
           onClick={onToggleMapTheme}
           title={mapTheme === 'paper' ? 'Relief Terrain Map' : 'Paper Atlas Map'}
-          className="w-8 h-8 lg:w-9 lg:h-9 flex items-center justify-center text-[#F0D99B] hover:bg-white/10 rounded transition-colors"
+          className="w-9 h-9 flex items-center justify-center text-[#F0D99B] hover:bg-white/10 rounded transition-colors"
         >
           <Layers className="w-4 h-4" />
         </button>
@@ -2374,21 +2389,21 @@ export const VictoriaAtlasMap: React.FC<VictoriaAtlasMapProps> = ({
           type="button"
           onClick={resetWorld}
           title={language === 'ar' ? 'الخريطة الكاملة' : 'Reset Full World'}
-          className="w-8 h-8 lg:w-9 lg:h-9 flex items-center justify-center text-[#F0D99B] hover:bg-white/10 rounded transition-colors"
+          className="w-9 h-9 flex items-center justify-center text-[#F0D99B] hover:bg-white/10 rounded transition-colors"
         >
           <RotateCcw className="w-4 h-4" />
         </button>
       </div>
 
-      {/* Comfortable Responsive Map Mode Strip (wraps cleanly so no button is ever clipped) */}
+      {/* Comfortable Responsive Map Mode Strip (clears mobile bottom dock cleanly) */}
       {!selectionMode && (
-      <div className="vic-map-modes absolute bottom-[12px] lg:bottom-4 start-[62px] lg:start-[72px] z-10 flex flex-wrap items-center gap-1 vic-brass-bar rounded-md p-1 max-w-[calc(100%-78px)]">
+      <div className="vic-map-modes absolute bottom-[calc(max(4px,var(--sa-bottom))+60px)] lg:bottom-4 start-[62px] lg:start-[72px] z-10 flex flex-wrap items-center gap-1 vic-brass-bar rounded-md p-1 max-w-[calc(100%-74px)]">
         {(['political', 'gdp', 'sol', 'population', 'diplomatic'] as MapMode[]).map((mode) => (
           <button
             key={mode}
             type="button"
             onClick={() => onSetMapMode(mode)}
-            className={`px-2.5 lg:px-3 py-1.5 min-h-[32px] text-[10.5px] sm:text-xs font-bold rounded transition-colors whitespace-nowrap shrink-0 ${
+            className={`px-2.5 lg:px-3 py-1.5 min-h-[34px] text-[10.5px] sm:text-xs font-bold rounded transition-colors whitespace-nowrap shrink-0 ${
               mapMode === mode
                 ? 'vic-btn-gold'
                 : 'text-[#D6CEB8] hover:text-white hover:bg-white/5'
@@ -2402,7 +2417,7 @@ export const VictoriaAtlasMap: React.FC<VictoriaAtlasMapProps> = ({
 
       {/* Minor / Ambient 1836 Country Popup Card */}
       {selectedAmbient && selectedAmbientIso && !selectedState && (
-        <div className="vic-ambient-card absolute inset-x-3 bottom-[126px] lg:inset-x-auto lg:bottom-24 lg:end-[266px] lg:w-76 z-20 vic-panel rounded-md overflow-hidden">
+        <div className="vic-ambient-card absolute inset-x-3 bottom-[calc(max(4px,var(--sa-bottom))+134px)] lg:inset-x-auto lg:bottom-24 lg:end-[266px] lg:w-76 z-20 vic-panel rounded-md overflow-hidden">
           <div className="vic-header-ribbon px-4 py-2.5 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
               <HistoricalFlag nationId={selectedAmbientIso} className="w-9 h-6" />
@@ -2639,9 +2654,9 @@ export const VictoriaAtlasMap: React.FC<VictoriaAtlasMapProps> = ({
               type="button"
               onClick={() => onSelectState(null)}
               aria-label="Close state inspector"
-              className="w-7 h-7 rounded-full border border-[#C5A25C]/65 bg-[#1B2628] hover:bg-[#2C3E40] flex items-center justify-center text-[#F2EBDC] shrink-0"
+              className="w-8 h-8 rounded-full border border-[#C5A25C]/65 bg-[#1B2628] hover:bg-[#2C3E40] flex items-center justify-center text-[#F2EBDC] shrink-0"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
 

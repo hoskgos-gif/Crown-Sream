@@ -461,7 +461,7 @@
     flex-wrap: nowrap !important;
     gap: 6px !important;
     padding: 3px 6px !important;
-    min-height: 36px;
+    min-height: 40px;
   }
 
   .vic-mobile-topbar-row1 {
@@ -479,30 +479,41 @@
     gap: 6px !important;
   }
 
+  .vic-mobile-topbar-row2 > div:first-child {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .vic-mobile-topbar-row2 > div:first-child::-webkit-scrollbar {
+    display: none;
+  }
+
   .vic-mobile-ruler-img {
-    width: 26px !important;
-    height: 26px !important;
-  }
-
-  .vic-mobile-util-btn {
-    width: 26px !important;
-    height: 26px !important;
-    min-width: 26px !important;
-    padding: 0 4px !important;
-  }
-
-  .vic-mobile-play-btn {
     width: 28px !important;
     height: 28px !important;
   }
 
-  .vic-mobile-speed-btn {
-    height: 26px !important;
-    min-width: 26px !important;
+  .vic-mobile-util-btn {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
     padding: 0 4px !important;
   }
 
-  /* Slim horizontal bottom navigation dock (~36px tall) */
+  .vic-mobile-play-btn {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .vic-mobile-speed-btn {
+    height: 30px !important;
+    min-width: 30px !important;
+    padding: 0 5px !important;
+  }
+
+  /* Slim horizontal bottom navigation dock (~42px tall with comfortable tap height) */
   .vic-mobile-dock {
     padding-left: max(6px, var(--sa-left));
     padding-right: max(6px, var(--sa-right));
@@ -516,7 +527,7 @@
 
   .vic-mobile-dock-btn {
     flex-direction: row !important;
-    min-height: 30px !important;
+    min-height: 34px !important;
     min-width: 0 !important;
     padding: 0 7px !important;
     gap: 4px !important;
@@ -524,8 +535,8 @@
   }
 
   .vic-mobile-dock-btn svg {
-    width: 14px !important;
-    height: 14px !important;
+    width: 15px !important;
+    height: 15px !important;
   }
 
   .vic-mobile-dock-btn span {
@@ -534,19 +545,19 @@
 
   /* Paused ribbon cleared below the compact top strip */
   .vic-paused-ribbon {
-    top: calc(max(4px, var(--sa-top)) + 43px) !important;
+    top: calc(max(4px, var(--sa-top)) + 48px) !important;
   }
 
   /* Map stage fills exact vertical space between top bar and bottom dock on short phones */
   .vic-map-stage {
-    top: calc(max(4px, var(--sa-top)) + 40px) !important;
-    bottom: calc(max(3px, var(--sa-bottom)) + 38px) !important;
+    top: calc(max(4px, var(--sa-top)) + 44px) !important;
+    bottom: calc(max(3px, var(--sa-bottom)) + 42px) !important;
   }
 
   /* Dock main game panel generously on short screens so text never wraps vertically */
   .vic-panel-sheet {
-    top: calc(max(4px, var(--sa-top)) + 43px) !important;
-    bottom: calc(max(3px, var(--sa-bottom)) + 40px) !important;
+    top: calc(max(4px, var(--sa-top)) + 47px) !important;
+    bottom: calc(max(3px, var(--sa-bottom)) + 44px) !important;
     width: min(560px, 70vw) !important;
     max-width: calc(100vw - 12px - var(--sa-left) - var(--sa-right)) !important;
     border-radius: 6px !important;
@@ -585,31 +596,37 @@
   /* Horizontal camera & 3D toolbar — never collides with the top bar */
   .vic-map-toolbar {
     flex-direction: row !important;
-    bottom: calc(max(3px, var(--sa-bottom)) + 42px) !important;
+    bottom: calc(max(3px, var(--sa-bottom)) + 46px) !important;
     padding: 3px !important;
     gap: 2px !important;
   }
 
   .vic-map-toolbar button {
-    width: 30px !important;
-    height: 30px !important;
+    width: 34px !important;
+    height: 34px !important;
   }
 
   .vic-map-toolbar svg {
-    width: 15px !important;
-    height: 15px !important;
+    width: 16px !important;
+    height: 16px !important;
   }
 
-  /* Map mode strip docked cleanly on the opposite bottom corner */
+  /* Map mode strip docked cleanly on the opposite bottom corner (single scrollable row) */
   .vic-map-modes {
-    bottom: calc(max(3px, var(--sa-bottom)) + 42px) !important;
+    bottom: calc(max(3px, var(--sa-bottom)) + 46px) !important;
     padding: 3px !important;
     gap: 2px !important;
-    max-width: calc(100vw - 252px - var(--sa-left) - var(--sa-right)) !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    max-width: calc(100vw - 278px - var(--sa-left) - var(--sa-right)) !important;
+  }
+  .vic-map-modes::-webkit-scrollbar {
+    display: none;
   }
 
   .vic-map-modes button {
-    min-height: 28px !important;
+    min-height: 32px !important;
     padding: 2px 8px !important;
     font-size: 10.5px !important;
   }
@@ -636,15 +653,15 @@
 
   /* State inspector & ambient country card docked cleanly on the end side */
   .vic-state-drawer {
-    top: calc(max(4px, var(--sa-top)) + 43px) !important;
-    bottom: calc(max(3px, var(--sa-bottom)) + 40px) !important;
+    top: calc(max(4px, var(--sa-top)) + 47px) !important;
+    bottom: calc(max(3px, var(--sa-bottom)) + 44px) !important;
     max-height: none !important;
     width: min(400px, 50vw) !important;
     border-radius: 6px !important;
   }
 
   .vic-ambient-card {
-    bottom: calc(max(3px, var(--sa-bottom)) + 82px) !important;
+    bottom: calc(max(3px, var(--sa-bottom)) + 88px) !important;
     width: min(320px, 46vw) !important;
     border-radius: 6px !important;
   }
@@ -664,8 +681,8 @@
   /* Side drawers (Army, Objectives, Foreign Dossier, Journal, Character) & Battle panel */
   .vic-side-drawer,
   .vic-battle-panel {
-    top: calc(max(4px, var(--sa-top)) + 43px) !important;
-    bottom: calc(max(3px, var(--sa-bottom)) + 40px) !important;
+    top: calc(max(4px, var(--sa-top)) + 47px) !important;
+    bottom: calc(max(3px, var(--sa-bottom)) + 44px) !important;
     max-height: none !important;
     width: min(480px, 64vw) !important;
     border-radius: 6px !important;
@@ -927,20 +944,51 @@
     right: max(6px, var(--sa-right)) !important;
     width: calc(100vw - 12px - var(--sa-left) - var(--sa-right)) !important;
     max-width: none !important;
-    bottom: calc(max(3px, var(--sa-bottom)) + 40px) !important;
+    bottom: calc(max(3px, var(--sa-bottom)) + 44px) !important;
     border-radius: 6px !important;
   }
 
   .vic-settings-backdrop {
-    padding: 0 !important;
+    padding: max(4px, var(--sa-top)) max(4px, var(--sa-right)) max(4px, var(--sa-bottom)) max(4px, var(--sa-left)) !important;
   }
 
   .vic-settings-modal {
     max-width: none !important;
-    width: 100vw !important;
-    height: 100dvh !important;
-    max-height: 100dvh !important;
-    border-radius: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    border-radius: 6px !important;
+  }
+}
+
+/* Portrait phones (e.g. 360x800): clear wrapped top bar & safe-area bottom dock cleanly */
+@media (max-width: 639px) and (orientation: portrait) {
+  .vic-panel-sheet,
+  .vic-state-drawer,
+  .vic-battle-panel {
+    top: calc(max(6px, var(--sa-top)) + 96px) !important;
+    bottom: calc(max(4px, var(--sa-bottom)) + 58px) !important;
+    max-height: none !important;
+  }
+
+  .vic-paused-ribbon {
+    top: calc(max(6px, var(--sa-top)) + 102px) !important;
+  }
+}
+
+/* Tablets & larger mobile viewports (< 1024px) excluding short landscape phones */
+@media (min-width: 640px) and (max-width: 1023px) and (min-height: 541px),
+  (max-width: 639px) and (min-width: 541px) and (orientation: landscape) and (min-height: 541px) {
+  .vic-panel-sheet,
+  .vic-state-drawer,
+  .vic-battle-panel {
+    top: calc(max(6px, var(--sa-top)) + 84px) !important;
+    bottom: calc(max(4px, var(--sa-bottom)) + 58px) !important;
+    max-height: none !important;
+  }
+
+  .vic-paused-ribbon {
+    top: calc(max(6px, var(--sa-top)) + 90px) !important;
   }
 }
 

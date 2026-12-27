@@ -455,7 +455,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           </header>
 
           {/* 3-Column Desktop Layout: List | Large Central World Map | Dossier */}
-          <div className="flex-1 min-h-0 flex flex-col md:flex-row gap-2 p-2 overflow-hidden">
+          <div className="flex-1 min-h-0 flex flex-col md:flex-row gap-2 p-2 overflow-y-auto md:overflow-hidden">
             {/* LEFT: Compact Searchable Nation List */}
             <aside className="vic-panel vic-brass-corners rounded-md flex flex-col overflow-hidden md:w-[205px] lg:w-[225px] shrink-0 max-h-[140px] md:max-h-none">
               <div className="p-2 border-b border-[#C5A25C]/25 space-y-1.5 bg-[#1B1714]/95 shrink-0">
@@ -569,7 +569,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
 
             {/* RIGHT: Victoria 3–Inspired Nation Dossier & Start Button */}
             {selectedNation && (
-              <aside className="vic-panel vic-brass-corners rounded-md overflow-hidden flex flex-col md:w-[278px] lg:w-[318px] xl:w-[345px] shrink-0">
+              <aside className="vic-panel vic-brass-corners rounded-md overflow-hidden flex flex-col md:w-[278px] lg:w-[318px] xl:w-[345px] shrink-0 max-h-[55dvh] md:max-h-none">
                 {/* Header */}
                 <div className="vic-header-ribbon px-3 py-2.5 flex items-center gap-2.5 shrink-0 border-b border-[#C5A25C]/45">
                   <div className="relative shrink-0">

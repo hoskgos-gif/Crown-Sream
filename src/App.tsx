@@ -1971,7 +1971,7 @@ export default function App() {
 
       {/* Non-blocking Mobile-Only Rotate Banner (hidden on desktop and respects Tutorial Hints setting) */}
       {settings.showTutorial && !dismissRotateHint && (
-        <div className="vic-portrait-hint pointer-events-none fixed bottom-16 inset-x-2 z-20 justify-center">
+        <div className="vic-portrait-hint pointer-events-none fixed bottom-[calc(max(4px,var(--sa-bottom))+62px)] inset-x-2 z-20 justify-center">
           <div className="pointer-events-auto vic-brass-bar rounded-md px-3 py-2 flex items-center gap-2.5 shadow-xl max-w-[360px] w-full">
             <RotateCw className="w-4 h-4 text-[#FFE69D] shrink-0 vic-rotate-icon-anim" />
             <span className="text-[11px] font-semibold text-[#F5EBD4] flex-1 leading-tight">
@@ -1993,7 +1993,7 @@ export default function App() {
                 await tryLockLandscape();
                 setDismissRotateHint(true);
               }}
-              className="vic-btn-gold px-2 py-1 rounded text-[10px] font-bold shrink-0"
+              className="vic-btn-gold px-2.5 py-1.5 min-h-[30px] rounded text-[10.5px] font-bold shrink-0"
             >
               {pickText(game.language, { en: 'Rotate', ar: 'تدوير', es: 'Girar', zh: '横屏' })}
             </button>
@@ -2001,9 +2001,9 @@ export default function App() {
               type="button"
               onClick={() => setDismissRotateHint(true)}
               aria-label="Dismiss rotate hint"
-              className="w-6 h-6 rounded-full border border-[#C5A25C]/55 bg-[#1B2628] flex items-center justify-center text-[#F5EBD4] shrink-0"
+              className="w-7 h-7 rounded-full border border-[#C5A25C]/55 bg-[#1B2628] flex items-center justify-center text-[#F5EBD4] shrink-0"
             >
-              <X className="w-3 h-3" />
+              <X className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>

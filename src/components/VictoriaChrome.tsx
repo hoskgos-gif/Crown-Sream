@@ -102,7 +102,7 @@ export const VictoriaMobileTopBar: React.FC<MobileTopBarProps> = ({
   const gfxPreset = GRAPHICS_PRESETS[graphicsQuality];
 
   return (
-    <div className="vic-mobile-topbar pointer-events-auto lg:hidden w-full vic-brass-bar rounded-md px-2 py-1.5 flex flex-col gap-1.5 z-30 shadow-[0_6px_18px_rgba(0,0,0,0.65)]">
+    <div className="vic-mobile-topbar pointer-events-auto lg:hidden w-full vic-brass-bar rounded-md px-1.5 sm:px-2 py-1.5 flex flex-col gap-1.5 z-30 shadow-[0_6px_18px_rgba(0,0,0,0.65)]">
       {/* Row 1: Identity + Date + Utility Buttons (never overflows on 320px+) */}
       <div className="vic-mobile-topbar-row1 flex items-center justify-between gap-1.5 min-w-0">
         <div className="flex items-center gap-1.5 min-w-0">
@@ -150,13 +150,13 @@ export const VictoriaMobileTopBar: React.FC<MobileTopBarProps> = ({
         </div>
 
         {/* Right Utility Icons */}
-        <div className="flex items-center gap-1 shrink-0">
+        <div className="flex items-center gap-0.5 min-[390px]:gap-1 shrink-0">
           <button
             type="button"
             onClick={onCycleGraphics}
             aria-label={pickText(language, { en: 'Cycle graphics quality', ar: 'تغيير مستوى الجرافيك', es: 'Cambiar gráficos', zh: '切换画质' })}
             title={language === 'ar' ? gfxPreset.labelAr : gfxPreset.labelEn}
-            className="vic-mobile-util-btn w-7 h-7 rounded bg-[#1A2426] border border-[#C5A25C]/45 flex items-center justify-center text-[#F5DC93] active:scale-95 transition-transform"
+            className="vic-mobile-util-btn w-7 h-7 min-[390px]:w-8 min-[390px]:h-8 rounded bg-[#1A2426] border border-[#C5A25C]/45 flex items-center justify-center text-[#F5DC93] active:scale-95 transition-transform"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
           </button>
@@ -164,7 +164,7 @@ export const VictoriaMobileTopBar: React.FC<MobileTopBarProps> = ({
             type="button"
             onClick={onSaveGame}
             aria-label={copy.saveGame}
-            className="vic-mobile-util-btn w-7 h-7 rounded bg-[#1A2426] border border-[#C5A25C]/45 flex items-center justify-center text-[#DFC37E] active:scale-95 transition-transform"
+            className="vic-mobile-util-btn w-7 h-7 min-[390px]:w-8 min-[390px]:h-8 rounded bg-[#1A2426] border border-[#C5A25C]/45 flex items-center justify-center text-[#DFC37E] active:scale-95 transition-transform"
           >
             {savedToast ? <span className="text-[11px] font-bold text-emerald-300">✓</span> : <Save className="w-3.5 h-3.5" />}
           </button>
@@ -172,7 +172,7 @@ export const VictoriaMobileTopBar: React.FC<MobileTopBarProps> = ({
             type="button"
             onClick={onToggleLang}
             title={LANGUAGE_META[language].label}
-            className="vic-mobile-util-btn h-7 min-w-[30px] px-1.5 rounded bg-[#1A2426] border border-[#C5A25C]/45 text-[10px] font-bold text-[#EAE4D6] active:scale-95 transition-transform"
+            className="vic-mobile-util-btn h-7 min-[390px]:h-8 min-w-[28px] min-[390px]:min-w-[32px] px-1 rounded bg-[#1A2426] border border-[#C5A25C]/45 text-[10px] font-bold text-[#EAE4D6] active:scale-95 transition-transform"
           >
             {LANGUAGE_META[language].short}
           </button>
@@ -180,7 +180,7 @@ export const VictoriaMobileTopBar: React.FC<MobileTopBarProps> = ({
             type="button"
             onClick={onToggleMute}
             aria-label="Toggle audio"
-            className="vic-mobile-util-btn w-7 h-7 rounded bg-[#1A2426] border border-[#C5A25C]/45 flex items-center justify-center text-[#CFC6B2] active:scale-95 transition-transform"
+            className="vic-mobile-util-btn w-7 h-7 min-[390px]:w-8 min-[390px]:h-8 rounded bg-[#1A2426] border border-[#C5A25C]/45 flex items-center justify-center text-[#CFC6B2] active:scale-95 transition-transform"
           >
             {audioMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
           </button>
@@ -189,7 +189,7 @@ export const VictoriaMobileTopBar: React.FC<MobileTopBarProps> = ({
             onClick={onOpenSettings}
             aria-label={pickText(language, { en: 'Settings', ar: 'الإعدادات', es: 'Configuración', zh: '设置' })}
             title={pickText(language, { en: 'Settings', ar: 'الإعدادات', es: 'Configuración', zh: '设置' })}
-            className="vic-mobile-util-btn w-7 h-7 rounded bg-[#1A2426] border border-[#C5A25C]/45 flex items-center justify-center text-[#F5DC93] active:scale-95 transition-transform"
+            className="vic-mobile-util-btn w-7 h-7 min-[390px]:w-8 min-[390px]:h-8 rounded bg-[#1A2426] border border-[#C5A25C]/45 flex items-center justify-center text-[#F5DC93] active:scale-95 transition-transform"
           >
             <Settings className="w-3.5 h-3.5" />
           </button>
@@ -197,7 +197,7 @@ export const VictoriaMobileTopBar: React.FC<MobileTopBarProps> = ({
             type="button"
             onClick={onReturnTitle}
             aria-label={copy.backToMenu}
-            className="vic-mobile-util-btn w-7 h-7 rounded bg-[#1A2426] border border-[#C5A25C]/45 flex items-center justify-center text-[#CFC6B2] active:scale-95 transition-transform"
+            className="vic-mobile-util-btn w-7 h-7 min-[390px]:w-8 min-[390px]:h-8 rounded bg-[#1A2426] border border-[#C5A25C]/45 flex items-center justify-center text-[#CFC6B2] active:scale-95 transition-transform"
           >
             <Home className="w-3.5 h-3.5" />
           </button>
@@ -249,7 +249,7 @@ export const VictoriaMobileTopBar: React.FC<MobileTopBarProps> = ({
           <button
             type="button"
             onClick={onCycleSpeed}
-            className="vic-mobile-speed-btn h-7 min-w-[30px] px-1.5 rounded bg-[#1A2426] border border-[#C5A25C]/55 text-[10.5px] font-mono-nums font-bold text-[#F5DC93] active:scale-95 transition-transform"
+            className="vic-mobile-speed-btn h-8 min-w-[32px] px-1.5 rounded bg-[#1A2426] border border-[#C5A25C]/55 text-[10.5px] font-mono-nums font-bold text-[#F5DC93] active:scale-95 transition-transform"
             title="Speed"
           >
             {speed}×
@@ -258,7 +258,7 @@ export const VictoriaMobileTopBar: React.FC<MobileTopBarProps> = ({
             type="button"
             onClick={onTogglePause}
             aria-label={isPaused ? copy.playing : copy.paused}
-            className={`vic-mobile-play-btn w-8 h-8 rounded-full flex items-center justify-center shrink-0 active:scale-95 transition-transform ${
+            className={`vic-mobile-play-btn w-8 h-8 min-[390px]:w-9 min-[390px]:h-9 rounded-full flex items-center justify-center shrink-0 active:scale-95 transition-transform ${
               isPaused ? 'vic-medallion-active text-[#F5DC93]' : 'vic-medallion text-emerald-300'
             }`}
           >
@@ -942,14 +942,14 @@ export const VictoriaBottomLensBar: React.FC<BottomLensBarProps> = ({
                 key={id}
                 type="button"
                 onClick={() => onSelectLens(id)}
-                className={`vic-mobile-dock-btn min-w-0 min-h-[46px] rounded flex flex-col items-center justify-center gap-0.5 px-0.5 transition-colors ${
+                className={`vic-mobile-dock-btn min-w-0 min-h-[48px] rounded flex flex-col items-center justify-center gap-0.5 px-0 transition-colors ${
                   active
                     ? 'bg-gradient-to-b from-[#34506B] to-[#1D2E40] text-[#FFE69D] border border-[#E5C785]/80'
                     : 'text-[#CFC6B2] hover:bg-white/5 border border-transparent'
                 }`}
               >
-                <NavMedallionIcon tab={id} className="w-[18px] h-[18px] shrink-0" />
-                <span className="text-[8.5px] sm:text-[9.5px] font-bold leading-none whitespace-nowrap">
+                <NavMedallionIcon tab={id} className="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0" />
+                <span className="text-[8.5px] sm:text-[9.5px] font-bold leading-tight tracking-tight whitespace-nowrap">
                   {pickText(language, MOBILE_SHORT_LABELS[id])}
                 </span>
               </button>

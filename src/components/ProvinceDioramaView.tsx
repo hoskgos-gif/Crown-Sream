@@ -1769,7 +1769,7 @@ export const ProvinceDioramaView: React.FC<ProvinceDioramaViewProps> = ({
         </div>
 
         {/* Interactive District Quick Selector Bar */}
-        <div className="vic-diorama-districts absolute top-3 end-3 flex flex-wrap justify-end gap-1 max-w-[68%] pointer-events-auto no-scrollbar">
+        <div className="vic-diorama-districts absolute top-3 end-3 flex flex-nowrap sm:flex-wrap overflow-x-auto sm:overflow-visible justify-start sm:justify-end gap-1 max-w-[calc(100%-64px)] sm:max-w-[68%] pointer-events-auto no-scrollbar">
           {(['palace', 'industry', 'market', 'residential', 'transit', 'university', 'barracks'] as DistrictId[]).map((dId) => (
             <button
               key={dId}
@@ -1902,9 +1902,9 @@ export const ProvinceDioramaView: React.FC<ProvinceDioramaViewProps> = ({
                     setViewMode('exterior');
                   }}
                   aria-label="Close interior view"
-                  className="w-6 h-6 rounded-full border border-[#C5A25C]/65 bg-[#1B2628] flex items-center justify-center text-[#F2EBDC] shrink-0"
+                  className="w-8 h-8 rounded-full border border-[#C5A25C]/65 bg-[#1B2628] flex items-center justify-center text-[#F2EBDC] shrink-0"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <X className="w-4 h-4" />
                 </button>
               </div>
 
