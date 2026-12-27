@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#3B1A22"/>
+      <stop offset="55%" stop-color="#22120E"/>
+      <stop offset="100%" stop-color="#140A07"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0B8"/>
+      <stop offset="40%" stop-color="#E5C068"/>
+      <stop offset="100%" stop-color="#9A7228"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F6DE99"/>
+      <stop offset="100%" stop-color="#8B6826"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <!-- Outer brass ring -->
+  <circle cx="256" cy="256" r="204" fill="none" stroke="url(#rim)" stroke-width="10"/>
+  <circle cx="256" cy="256" r="184" fill="none" stroke="#C5A25C" stroke-width="2.5" stroke-dasharray="6 8" opacity="0.7"/>
+  <!-- Inner teal emblem disc -->
+  <circle cx="256" cy="256" r="168" fill="#182426" stroke="#C5A25C" stroke-width="4" opacity="0.95"/>
+  <!-- Subtle compass rays -->
+  <g stroke="#C5A25C" stroke-width="2" opacity="0.35">
+    <line x1="256" y1="96" x2="256" y2="132"/>
+    <line x1="256" y1="380" x2="256" y2="416"/>
+    <line x1="96" y1="256" x2="132" y2="256"/>
+    <line x1="380" y1="256" x2="416" y2="256"/>
+  </g>
+  <!-- Imperial Victorian Crown -->
+  <path d="M138 300 L122 192 L198 238 L256 146 L314 238 L390 192 L374 300 Z"
+        fill="url(#gold)" stroke="#4A3210" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Crown base band -->
+  <rect x="136" y="294" width="240" height="32" rx="8" fill="url(#gold)" stroke="#4A3210" stroke-width="5"/>
+  <!-- Crown jewels -->
+  <circle cx="196" cy="310" r="7" fill="#8C2332"/>
+  <circle cx="256" cy="310" r="8.5" fill="#1E6B7B"/>
+  <circle cx="316" cy="310" r="7" fill="#8C2332"/>
+  <!-- Top pearl finials -->
+  <circle cx="122" cy="186" r="12" fill="#FFF0B8" stroke="#4A3210" stroke-width="4"/>
+  <circle cx="256" cy="138" r="15" fill="#FFF0B8" stroke="#4A3210" stroke-width="4"/>
+  <circle cx="390" cy="186" r="12" fill="#FFF0B8" stroke="#4A3210" stroke-width="4"/>
+  <!-- 1836 Ribbon text -->
+  <text x="256" y="376" text-anchor="middle" font-family="Georgia, serif" font-weight="700"
+        font-size="44" letter-spacing="6" fill="#F5DC93">1836</text>
+</svg>

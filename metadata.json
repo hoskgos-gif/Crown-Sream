@@ -1,0 +1,8 @@
+{
+  "name": "التاج والبخار 1836 — Crown & Steam",
+  "description": "19th-century Victorian grand strategy, market economics, political simulation, and diplomacy game.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

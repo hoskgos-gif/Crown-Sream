@@ -1,0 +1,49 @@
+name: Build itch.io ZIP
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-zip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build static web bundle
+        run: npm run build
+
+      - name: Package dist/ with index.html at ZIP root
+        run: |
+          rm -f crown-and-steam-1836-itch.zip
+          (cd dist && zip -r ../crown-and-steam-1836-itch.zip .)
+          unzip -l crown-and-steam-1836-itch.zip | head -n 25
+          ls -lh crown-and-steam-1836-itch.zip
+
+      - name: Publish direct ZIP to GitHub Release (itch-latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: itch-latest
+          name: Crown & Steam 1836 — itch.io Build
+          body: Ready-to-upload static HTML5 ZIP with index.html at the root and relative paths (no server or API key needed).
+          files: crown-and-steam-1836-itch.zip
+          make_latest: true
+
+      - name: Upload workflow artifact (backup)
+        uses: actions/upload-artifact@v4
+        with:
+          name: crown-and-steam-1836-itch-build
+          path: crown-and-steam-1836-itch.zip

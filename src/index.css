@@ -1,0 +1,985 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', 'Amiri', 'Times New Roman', Georgia, serif;
+    --font-map: 'Amiri', 'Cinzel', 'Traditional Arabic', Georgia, serif;
+    --font-sans: 'Cairo', 'Segoe UI', 'Noto Sans Arabic', Tahoma, system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sa-top: env(safe-area-inset-top, 0px);
+    --sa-right: env(safe-area-inset-right, 0px);
+    --sa-bottom: env(safe-area-inset-bottom, 0px);
+    --sa-left: env(safe-area-inset-left, 0px);
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #1a100b;
+    color: #f2ebdc;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+
+  /* Never split inside words on buttons, tabs, headers, or table headers */
+  button,
+  th,
+  h1,
+  h2,
+  h3,
+  h4,
+  label,
+  kbd {
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+
+  /* User Display Settings: Text Size */
+  html[data-text-size='sm'] {
+    font-size: 14px;
+  }
+  html[data-text-size='md'] {
+    font-size: 16px;
+  }
+  html[data-text-size='lg'] {
+    font-size: 17.5px;
+  }
+  html[data-text-size='xl'] {
+    font-size: 19px;
+  }
+
+  /* User Display Settings: UI Scale (keeps viewport clean & clipped inside frame) */
+  :root {
+    --vic-ui-scale: 1;
+  }
+
+  /* User Game Settings: Hide Tooltips cleanly when toggled off */
+  html[data-hide-tooltips='true'] [role='tooltip'] {
+    display: none !important;
+  }
+
+  /* User Display Settings: Animations Off */
+  html.vic-no-animations *,
+  html.vic-no-animations ::before,
+  html.vic-no-animations ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-map {
+    font-family: var(--font-map);
+  }
+
+  .font-mono-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Strict Left-to-Right isolation for signed numbers, money, deltas & ratios inside RTL Arabic */
+  .ltr-num {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+  }
+
+  /* Smooth touch momentum scrolling for every overflowing menu, panel, list & tab bar */
+  .overflow-y-auto,
+  .overflow-auto,
+  .vic-panel-sheet-body,
+  .vic-title-cards,
+  .vic-title-dossier-scroll {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+  }
+
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x;
+  }
+
+  .overflow-x-auto.overflow-y-auto,
+  .overflow-auto {
+    touch-action: pan-x pan-y;
+  }
+
+  /* Active PC mouse drag-scrolling state */
+  .vic-dragging-scroll,
+  .vic-dragging-scroll * {
+    user-select: none !important;
+    cursor: grabbing !important;
+  }
+}
+
+/* Authentic Ornate Victorian Chrome Surfaces (Dark Slate-Blue Headers + Brass Corners + Parchment) */
+.vic-panel {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(58, 86, 114, 0.24) 0%, transparent 56%),
+    linear-gradient(180deg, rgba(27, 39, 52, 0.97) 0%, rgba(18, 27, 36, 0.985) 100%);
+  border: 1.5px solid #b5924c;
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 214, 146, 0.3),
+    inset 0 0 26px rgba(10, 16, 24, 0.55),
+    0 14px 36px rgba(0, 0, 0, 0.68);
+}
+
+.vic-brass-corners {
+  position: relative;
+}
+.vic-brass-corners::before,
+.vic-brass-corners::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  pointer-events: none;
+  z-index: 40;
+}
+.vic-brass-corners::before {
+  background:
+    linear-gradient(#f0d288, #f0d288) top left / 14px 2px no-repeat,
+    linear-gradient(#f0d288, #f0d288) top left / 2px 14px no-repeat,
+    linear-gradient(#f0d288, #f0d288) top right / 14px 2px no-repeat,
+    linear-gradient(#f0d288, #f0d288) top right / 2px 14px no-repeat;
+}
+.vic-brass-corners::after {
+  background:
+    linear-gradient(#d4af5e, #d4af5e) bottom left / 14px 2px no-repeat,
+    linear-gradient(#d4af5e, #d4af5e) bottom left / 2px 14px no-repeat,
+    linear-gradient(#d4af5e, #d4af5e) bottom right / 14px 2px no-repeat,
+    linear-gradient(#d4af5e, #d4af5e) bottom right / 2px 14px no-repeat;
+}
+
+.vic-header-ribbon {
+  background:
+    repeating-linear-gradient(
+      115deg,
+      rgba(229, 199, 133, 0.05) 0px,
+      rgba(229, 199, 133, 0.05) 1px,
+      transparent 1px,
+      transparent 9px
+    ),
+    linear-gradient(180deg, #2d445d 0%, #203245 58%, #152230 100%);
+  border-bottom: 1.5px solid #c6a158;
+  box-shadow:
+    inset 0 1px 0 rgba(245, 224, 166, 0.38),
+    inset 0 -1px 0 rgba(10, 18, 28, 0.65),
+    0 3px 12px rgba(0, 0, 0, 0.48);
+}
+
+.vic-brass-bar {
+  background:
+    linear-gradient(180deg, rgba(33, 49, 64, 0.96) 0%, rgba(19, 29, 39, 0.98) 100%);
+  border: 1.25px solid #b5924d;
+  box-shadow:
+    inset 0 1px 0 rgba(242, 219, 156, 0.34),
+    inset 0 -1px 0 rgba(8, 13, 20, 0.55),
+    0 6px 18px rgba(0, 0, 0, 0.58);
+}
+
+.vic-card {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(242, 224, 178, 0.018) 0px,
+      rgba(242, 224, 178, 0.018) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    linear-gradient(180deg, rgba(34, 48, 61, 0.9) 0%, rgba(22, 32, 42, 0.95) 100%);
+  border: 1px solid rgba(196, 160, 88, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.08);
+}
+
+/* Warm antique parchment inset surface (readable ink contrast) */
+.vic-parchment {
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(255, 248, 228, 0.45) 0%, transparent 60%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(122, 92, 48, 0.04) 0px,
+      rgba(122, 92, 48, 0.04) 2px,
+      transparent 2px,
+      transparent 12px
+    ),
+    linear-gradient(180deg, #efe4c8 0%, #e1d1ad 100%);
+  color: #241b12;
+  border: 1px solid #a88644;
+  box-shadow: inset 0 0 18px rgba(102, 74, 34, 0.22);
+}
+
+/* Subtle dark-parchment ledger tint for cards containing dense light text */
+.vic-ledger-card {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(218, 188, 128, 0.028) 0px,
+      rgba(218, 188, 128, 0.028) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    linear-gradient(135deg, rgba(44, 38, 30, 0.92) 0%, rgba(28, 38, 48, 0.94) 100%);
+  border: 1px solid rgba(196, 160, 88, 0.42);
+  box-shadow: inset 0 1px 0 rgba(245, 224, 166, 0.12);
+}
+
+.vic-btn-gold {
+  background: linear-gradient(180deg, #d7b467 0%, #a58038 100%);
+  border: 1px solid #f0d796;
+  color: #181109;
+  box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.65), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.vic-btn-gold:hover {
+  background: linear-gradient(180deg, #e5c377 0%, #b89143 100%);
+}
+.vic-btn-gold:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.vic-medallion {
+  background:
+    radial-gradient(circle at 35% 26%, #45607A 0%, #203142 64%, #101A24 100%);
+  border: 2px solid #c4a058;
+  box-shadow:
+    inset 0 0 0 1px rgba(248, 225, 168, 0.35),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.65),
+    0 4px 12px rgba(0, 0, 0, 0.58);
+}
+.vic-medallion-active {
+  background:
+    radial-gradient(circle at 35% 26%, #5C3D28 0%, #2F4963 62%, #142230 100%);
+  border: 2px solid #f7dc8e;
+  box-shadow:
+    0 0 16px rgba(235, 198, 108, 0.55),
+    inset 0 0 10px rgba(247, 220, 142, 0.4),
+    0 4px 14px rgba(0, 0, 0, 0.65);
+}
+
+.vic-wood-desk {
+  background:
+    repeating-linear-gradient(
+      92deg,
+      rgba(0, 0, 0, 0.08) 0px,
+      rgba(0, 0, 0, 0.08) 2px,
+      transparent 2px,
+      transparent 14px
+    ),
+    radial-gradient(ellipse at 50% 45%, #4a2a18 0%, #2a160c 58%, #160a05 100%);
+}
+
+.vic-paper-edge {
+  box-shadow:
+    0 0 0 3px #c5a25c,
+    0 0 0 5px #5e4722,
+    0 24px 60px rgba(0, 0, 0, 0.78),
+    inset 0 0 42px rgba(98, 70, 34, 0.32);
+}
+
+/* Ornamental brass ruler portrait wreath frame */
+.vic-portrait-ring {
+  background:
+    radial-gradient(circle at 50% 30%, #4d7880 0%, #26424a 70%, #142228 100%);
+  box-shadow:
+    inset 0 0 0 2px #d9b66a,
+    inset 0 0 10px rgba(0, 0, 0, 0.6),
+    0 4px 14px rgba(0, 0, 0, 0.65);
+}
+
+/* Custom subtle Victorian scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #141d1e;
+}
+::-webkit-scrollbar-thumb {
+  background: #6d5932;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a25c;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes seaLaneFlow {
+  from {
+    stroke-dashoffset: 17;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.vic-sea-lane {
+  animation: seaLaneFlow 2.6s linear infinite;
+}
+
+/* Razor-sharp native vector SVG map viewport (no blurry GPU layer upscaling!) */
+.vic-map-viewport {
+  contain: layout style;
+}
+
+.vic-map-stage {
+  transform: none;
+}
+
+.vic-3d-building {
+  transform-origin: 0px 0px;
+  transition: opacity 280ms ease;
+}
+
+@keyframes vicSmokeRise {
+  0% {
+    opacity: 0.72;
+    transform: translate(0px, 0px) scale(0.65);
+  }
+  55% {
+    opacity: 0.42;
+    transform: translate(3px, -6px) scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, -11px) scale(1.65);
+  }
+}
+
+.vic-smoke-puff {
+  animation: vicSmokeRise 2.8s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes vicTrainGlide {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+/* Pure CSS hover highlight for 177 country polygons (zero React re-renders!) */
+.vic-country-poly {
+  transition: fill-opacity 120ms ease, filter 120ms ease;
+}
+.vic-country-poly:hover {
+  filter: brightness(1.08);
+  fill-opacity: 1;
+}
+
+/* Safe-area aware top bar wrapper (handles notched phones in landscape & portrait) */
+.vic-top-overlay {
+  top: max(6px, var(--sa-top));
+  left: max(6px, var(--sa-left));
+  right: max(6px, var(--sa-right));
+}
+
+.vic-mobile-dock {
+  padding-left: max(4px, var(--sa-left));
+  padding-right: max(4px, var(--sa-right));
+  padding-bottom: max(4px, var(--sa-bottom));
+}
+
+.vic-title-root {
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.vic-title-header {
+  padding-top: max(8px, var(--sa-top));
+  padding-left: max(12px, var(--sa-left));
+  padding-right: max(12px, var(--sa-right));
+}
+
+.vic-title-main {
+  padding-left: max(12px, var(--sa-left));
+  padding-right: max(12px, var(--sa-right));
+  padding-bottom: max(14px, var(--sa-bottom));
+}
+
+.vic-diorama-header {
+  padding-top: max(6px, var(--sa-top));
+  padding-left: max(10px, var(--sa-left));
+  padding-right: max(10px, var(--sa-right));
+}
+
+.vic-diorama-bottom {
+  padding-bottom: max(6px, var(--sa-bottom));
+  padding-left: max(10px, var(--sa-left));
+  padding-right: max(10px, var(--sa-right));
+}
+
+.vic-treaty-backdrop {
+  padding-top: max(6px, var(--sa-top));
+  padding-bottom: max(6px, var(--sa-bottom));
+  padding-left: max(8px, var(--sa-left));
+  padding-right: max(8px, var(--sa-right));
+}
+
+/* -------------------------------------------------------------------------- */
+/* Phone Landscape Auto-Fit Mode (568x320 up to 960x540 horizontal phones)    */
+/* -------------------------------------------------------------------------- */
+@media (orientation: landscape) and (max-height: 540px) {
+  /* Collapse top bar to a single sleek horizontal strip (~38px tall) */
+  .vic-top-overlay {
+    top: max(4px, var(--sa-top));
+    left: max(6px, var(--sa-left));
+    right: max(6px, var(--sa-right));
+  }
+
+  .vic-mobile-topbar {
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    padding: 3px 6px !important;
+    min-height: 36px;
+  }
+
+  .vic-mobile-topbar-row1 {
+    flex: 0 0 auto;
+    gap: 5px !important;
+  }
+
+  .vic-mobile-topbar-row2 {
+    flex: 1 1 auto;
+    min-width: 0;
+    border-top: 0 !important;
+    padding-top: 0 !important;
+    border-inline-start: 1px solid rgba(197, 162, 92, 0.28);
+    padding-inline-start: 6px;
+    gap: 6px !important;
+  }
+
+  .vic-mobile-ruler-img {
+    width: 26px !important;
+    height: 26px !important;
+  }
+
+  .vic-mobile-util-btn {
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px !important;
+    padding: 0 4px !important;
+  }
+
+  .vic-mobile-play-btn {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .vic-mobile-speed-btn {
+    height: 26px !important;
+    min-width: 26px !important;
+    padding: 0 4px !important;
+  }
+
+  /* Slim horizontal bottom navigation dock (~36px tall) */
+  .vic-mobile-dock {
+    padding-left: max(6px, var(--sa-left));
+    padding-right: max(6px, var(--sa-right));
+    padding-bottom: max(3px, var(--sa-bottom));
+  }
+
+  .vic-mobile-dock-inner {
+    padding: 3px 2px !important;
+    gap: 3px !important;
+  }
+
+  .vic-mobile-dock-btn {
+    flex-direction: row !important;
+    min-height: 30px !important;
+    min-width: 0 !important;
+    padding: 0 7px !important;
+    gap: 4px !important;
+    flex: 1 0 auto !important;
+  }
+
+  .vic-mobile-dock-btn svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+
+  .vic-mobile-dock-btn span {
+    font-size: 10px !important;
+  }
+
+  /* Paused ribbon cleared below the compact top strip */
+  .vic-paused-ribbon {
+    top: calc(max(4px, var(--sa-top)) + 43px) !important;
+  }
+
+  /* Map stage fills exact vertical space between top bar and bottom dock on short phones */
+  .vic-map-stage {
+    top: calc(max(4px, var(--sa-top)) + 40px) !important;
+    bottom: calc(max(3px, var(--sa-bottom)) + 38px) !important;
+  }
+
+  /* Dock main game panel generously on short screens so text never wraps vertically */
+  .vic-panel-sheet {
+    top: calc(max(4px, var(--sa-top)) + 43px) !important;
+    bottom: calc(max(3px, var(--sa-bottom)) + 40px) !important;
+    width: min(560px, 70vw) !important;
+    max-width: calc(100vw - 12px - var(--sa-left) - var(--sa-right)) !important;
+    border-radius: 6px !important;
+  }
+
+  .vic-panel-sheet-wide {
+    width: min(740px, 90vw) !important;
+  }
+
+  [dir='ltr'] .vic-panel-sheet,
+  [dir='ltr'] .vic-side-drawer,
+  [dir='ltr'] .vic-battle-panel {
+    left: max(6px, var(--sa-left)) !important;
+    right: auto !important;
+  }
+
+  [dir='rtl'] .vic-panel-sheet,
+  [dir='rtl'] .vic-side-drawer,
+  [dir='rtl'] .vic-battle-panel {
+    right: max(6px, var(--sa-right)) !important;
+    left: auto !important;
+  }
+
+  .vic-panel-sheet .vic-header-ribbon {
+    padding: 5px 10px !important;
+  }
+
+  .vic-panel-sheet .vic-header-ribbon h2 {
+    font-size: 13.5px !important;
+  }
+
+  .vic-panel-sheet-body {
+    padding: 8px 10px !important;
+  }
+
+  /* Horizontal camera & 3D toolbar — never collides with the top bar */
+  .vic-map-toolbar {
+    flex-direction: row !important;
+    bottom: calc(max(3px, var(--sa-bottom)) + 42px) !important;
+    padding: 3px !important;
+    gap: 2px !important;
+  }
+
+  .vic-map-toolbar button {
+    width: 30px !important;
+    height: 30px !important;
+  }
+
+  .vic-map-toolbar svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  /* Map mode strip docked cleanly on the opposite bottom corner */
+  .vic-map-modes {
+    bottom: calc(max(3px, var(--sa-bottom)) + 42px) !important;
+    padding: 3px !important;
+    gap: 2px !important;
+    max-width: calc(100vw - 252px - var(--sa-left) - var(--sa-right)) !important;
+  }
+
+  .vic-map-modes button {
+    min-height: 28px !important;
+    padding: 2px 8px !important;
+    font-size: 10.5px !important;
+  }
+
+  [dir='ltr'] .vic-map-toolbar {
+    left: max(6px, var(--sa-left)) !important;
+    right: auto !important;
+  }
+
+  [dir='rtl'] .vic-map-toolbar {
+    right: max(6px, var(--sa-right)) !important;
+    left: auto !important;
+  }
+
+  [dir='ltr'] .vic-map-modes {
+    right: max(6px, var(--sa-right)) !important;
+    left: auto !important;
+  }
+
+  [dir='rtl'] .vic-map-modes {
+    left: max(6px, var(--sa-left)) !important;
+    right: auto !important;
+  }
+
+  /* State inspector & ambient country card docked cleanly on the end side */
+  .vic-state-drawer {
+    top: calc(max(4px, var(--sa-top)) + 43px) !important;
+    bottom: calc(max(3px, var(--sa-bottom)) + 40px) !important;
+    max-height: none !important;
+    width: min(400px, 50vw) !important;
+    border-radius: 6px !important;
+  }
+
+  .vic-ambient-card {
+    bottom: calc(max(3px, var(--sa-bottom)) + 82px) !important;
+    width: min(320px, 46vw) !important;
+    border-radius: 6px !important;
+  }
+
+  [dir='ltr'] .vic-state-drawer,
+  [dir='ltr'] .vic-ambient-card {
+    right: max(6px, var(--sa-right)) !important;
+    left: auto !important;
+  }
+
+  [dir='rtl'] .vic-state-drawer,
+  [dir='rtl'] .vic-ambient-card {
+    left: max(6px, var(--sa-left)) !important;
+    right: auto !important;
+  }
+
+  /* Side drawers (Army, Objectives, Foreign Dossier, Journal, Character) & Battle panel */
+  .vic-side-drawer,
+  .vic-battle-panel {
+    top: calc(max(4px, var(--sa-top)) + 43px) !important;
+    bottom: calc(max(3px, var(--sa-bottom)) + 40px) !important;
+    max-height: none !important;
+    width: min(480px, 64vw) !important;
+    border-radius: 6px !important;
+  }
+
+  .vic-battle-hero {
+    height: 132px !important;
+  }
+
+  /* Treaty 3-column drafting fits cleanly side-by-side in phone landscape */
+  .vic-treaty-modal {
+    max-height: calc(100dvh - 12px - var(--sa-top) - var(--sa-bottom)) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .vic-treaty-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .vic-treaty-columns > * {
+    grid-column: span 1 / span 1 !important;
+    border-bottom: 0 !important;
+  }
+
+  .vic-event-modal {
+    max-height: calc(100dvh - 12px - var(--sa-top) - var(--sa-bottom)) !important;
+  }
+
+  .vic-event-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) !important;
+  }
+
+  .vic-event-grid > * {
+    grid-column: span 1 / span 1 !important;
+  }
+
+  .vic-event-art {
+    min-height: 150px !important;
+  }
+
+  /* Title Screen: scrollable main menu + tight side-by-side nation selector */
+  .vic-title-root {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .vic-title-header {
+    padding: 4px max(10px, var(--sa-right)) 4px max(10px, var(--sa-left)) !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .vic-title-brand {
+    font-size: 14px !important;
+  }
+
+  .vic-title-lang-btn {
+    min-height: 26px !important;
+    padding: 2px 7px !important;
+    font-size: 10px !important;
+  }
+
+  .vic-title-resume-btn {
+    min-height: 28px !important;
+    padding: 2px 10px !important;
+    font-size: 11px !important;
+  }
+
+  .vic-title-main {
+    padding: 6px max(10px, var(--sa-right)) max(6px, var(--sa-bottom)) max(10px, var(--sa-left)) !important;
+    gap: 6px !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    justify-content: flex-start !important;
+  }
+
+  .vic-title-heading-row {
+    padding-bottom: 4px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  .vic-title-heading {
+    font-size: 15px !important;
+    line-height: 1.2 !important;
+  }
+
+  .vic-title-sub {
+    display: none !important;
+  }
+
+  .vic-title-gfx-btn {
+    min-height: 24px !important;
+    padding: 1px 7px !important;
+    font-size: 10px !important;
+  }
+
+  .vic-title-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) !important;
+    gap: 8px !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .vic-title-list {
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    overflow: hidden !important;
+  }
+
+  .vic-title-cards {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    padding-bottom: 4px !important;
+    align-content: start !important;
+  }
+
+  .vic-title-card {
+    min-height: 76px !important;
+    padding: 6px 8px !important;
+    gap: 4px !important;
+  }
+
+  .vic-title-dossier {
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  .vic-title-dossier-header {
+    padding: 6px 10px !important;
+  }
+
+  .vic-title-dossier-portrait {
+    width: 42px !important;
+    height: 42px !important;
+  }
+
+  .vic-title-dossier-tabs button {
+    padding: 5px 6px !important;
+    font-size: 10.5px !important;
+  }
+
+  .vic-title-dossier-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    padding: 6px 10px 8px !important;
+    gap: 6px !important;
+  }
+
+  .vic-title-dossier-scroll {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    padding-inline-end: 2px;
+  }
+
+  .vic-title-start-btn {
+    padding: 7px 12px !important;
+    font-size: 12.5px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* 3D City Diorama phone landscape alignment */
+  .vic-diorama-header {
+    padding-top: max(4px, var(--sa-top)) !important;
+    padding-bottom: 4px !important;
+    padding-left: max(8px, var(--sa-left)) !important;
+    padding-right: max(8px, var(--sa-right)) !important;
+  }
+
+  .vic-diorama-zoom {
+    top: 8px !important;
+  }
+
+  [dir='ltr'] .vic-diorama-zoom {
+    left: max(8px, var(--sa-left)) !important;
+    right: auto !important;
+  }
+
+  [dir='rtl'] .vic-diorama-zoom {
+    right: max(8px, var(--sa-right)) !important;
+    left: auto !important;
+  }
+
+  .vic-diorama-districts {
+    top: 8px !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    max-width: calc(100vw - 66px - var(--sa-left) - var(--sa-right)) !important;
+    justify-content: flex-start !important;
+  }
+
+  [dir='ltr'] .vic-diorama-districts {
+    right: max(8px, var(--sa-right)) !important;
+    left: auto !important;
+  }
+
+  [dir='rtl'] .vic-diorama-districts {
+    left: max(8px, var(--sa-left)) !important;
+    right: auto !important;
+  }
+
+  .vic-diorama-interior {
+    bottom: 6px !important;
+    width: min(320px, 46vw) !important;
+    max-height: calc(100% - 52px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  [dir='ltr'] .vic-diorama-interior {
+    left: max(54px, calc(var(--sa-left) + 46px)) !important;
+    right: auto !important;
+  }
+
+  [dir='rtl'] .vic-diorama-interior {
+    right: max(54px, calc(var(--sa-right) + 46px)) !important;
+    left: auto !important;
+  }
+
+  .vic-diorama-interior-svg {
+    height: 74px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .vic-diorama-bottom {
+    padding-top: 4px !important;
+    padding-bottom: max(4px, var(--sa-bottom)) !important;
+    padding-left: max(8px, var(--sa-left)) !important;
+    padding-right: max(8px, var(--sa-right)) !important;
+  }
+}
+
+/* Small landscape phones (640x360, 800x450, 915x412): expand panels full-width so words never wrap vertically */
+@media (orientation: landscape) and (max-height: 460px) and (max-width: 960px),
+  (orientation: landscape) and (max-width: 720px) and (max-height: 540px) {
+  .vic-panel-sheet,
+  .vic-panel-sheet-wide,
+  .vic-side-drawer,
+  .vic-battle-panel,
+  .vic-state-drawer {
+    left: max(6px, var(--sa-left)) !important;
+    right: max(6px, var(--sa-right)) !important;
+    width: calc(100vw - 12px - var(--sa-left) - var(--sa-right)) !important;
+    max-width: none !important;
+    bottom: calc(max(3px, var(--sa-bottom)) + 40px) !important;
+    border-radius: 6px !important;
+  }
+
+  .vic-settings-backdrop {
+    padding: 0 !important;
+  }
+
+  .vic-settings-modal {
+    max-width: none !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+  }
+}
+
+/* Portrait phone rotate-to-landscape overlay */
+@keyframes vicRotatePrompt {
+  0%, 20% {
+    transform: rotate(0deg);
+  }
+  50%, 70% {
+    transform: rotate(-90deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.vic-rotate-icon-anim {
+  animation: vicRotatePrompt 2.6s ease-in-out infinite;
+}
+
+.vic-portrait-hint {
+  display: none;
+}
+@media (orientation: portrait) and (max-width: 767px) and (pointer: coarse) {
+  .vic-portrait-hint {
+    display: flex;
+  }
+}
+
+/* Apply user UI scale cleanly to the game HUD bars & panels on desktop */
+@media (min-width: 1024px) {
+  .vic-hud-scale {
+    zoom: var(--vic-ui-scale, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
